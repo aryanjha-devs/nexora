@@ -1,0 +1,38 @@
+/* DESKTOP: collapsed sidebar */
+@media (min-width: 701px) {
+    .sidebar.collapsed { width: 76px; }
+    .sidebar.collapsed .logo-text, .sidebar.collapsed .nav-link span { display: none; }
+    .sidebar.collapsed .logo { justify-content: center; padding-inline: 0; }
+    .sidebar.collapsed .nav-link { justify-content: center; }
+}
+
+@media (max-width: 900px) {
+    .main-content { padding-inline: 20px; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-row { grid-template-columns: 1fr; }
+}
+
+/* PHONE */
+@media (max-width: 700px) {
+    .sidebar { position: fixed; z-index: 100; left: 0; width: 250px; transform: translateX(-100%); visibility: hidden; }
+    .sidebar.open { transform: none; visibility: visible; }
+    .backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.55); display: none; }
+    .backdrop.show { display: block; }
+    #menu-toggle { display: block; padding-inline: 14px; }
+    #sidebar-collapse, #sidebar-collapse-card { display: none; }
+    .main-content { padding: 0 14px 40px; }
+    .topbar { padding: calc(10px + env(safe-area-inset-top)) 0 10px; margin-bottom: 16px; }
+    .user-profile { display: none; }
+    h1 { font-size: 24px; }
+    .dashboard-card, .stat-card { padding: 16px; }
+    .stats-grid.three, #daily-summary .stats-grid, #productivity-pattern .stats-grid, #productivity-forecast .stats-grid { gap: 8px; }
+    .stats-grid.three .stat-card { padding: 12px; }
+    .calendar-card { padding: 12px; }
+    .calendar-grid { gap: 3px; }
+    .calendar-day { min-height: 44px; }
+    #productivity-pattern .stats-grid, #productivity-forecast .stats-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+    #task-form { grid-template-columns: 1fr; }
+}
