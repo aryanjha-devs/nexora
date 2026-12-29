@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="description" content="NEXORA - Your personal productivity hub">
+
+    <title>NEXORA | Productivity Hub</title>
+
+    <link rel="icon" type="image/png" href="assets/icons/nexora-icon.png">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0c0a17">
+
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+  <div id="splash-screen">
+    <img src="assets/icons/icon-192.png" alt="">
+
+    <h1>NEXORA</h1>
+    <p>PLAN · FOCUS · ACHIEVE</p>
+  </div>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+    <img src="assets/icons/icon-192.png" alt="">
+
+    <div class="logo-text">
+        <h2>NEXORA</h2>
+        <span>PRODUCTIVITY HUB</span>
+    </div>
+            </div>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active" title="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Dashboard</span></a>
+              <a href="#calendar" class="nav-link" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></a>
+                <a href="#tasks" class="nav-link" title="Tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg><span>Tasks</span></a>
+                <a href="#focus" class="nav-link" title="Focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Focus</span></a>
+                <a href="#analytics" class="nav-link" title="Analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analytics</span></a>
+                <a href="#goals" class="nav-link" title="Goals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Goals</span></a>
+              <a href="#settings" class="nav-link" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Settings</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="backdrop" id="backdrop"></div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <button id="menu-toggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+                <h2 id="page-title">Dashboard</h2>
+
+                <div class="user-profile"><span>Plan · Focus · Achieve</span></div>
+            </header>
+
+<section id="dashboard" class="page-section">
+
+    <div class="welcome-section hero">
+        <div>
+            <h1 id="dashboard-greeting">Welcome back!</h1>
+            <p>Let's make today productive.</p>
+        </div>
+        <div class="date-display" id="current-date">Loading date...</div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><p>Total Tasks</p><h2 id="total-tasks">0</h2><span>All your tasks</span></div>
+        <div class="stat-card"><p>Completed</p><h2 id="completed-tasks">0</h2><span>Tasks finished</span></div>
+        <div class="stat-card"><p>Pending</p><h2 id="pending-tasks">0</h2><span>Tasks remaining</span></div>
+        <div class="stat-card"><p>Overdue</p><h2 id="advanced-overdue">0</h2><span>Past deadline</span></div>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Daily Progress</h2>
+        <div class="progress-info"><span>Overall completion</span><span id="progress-label">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="quick-actions">
+            <button type="button" class="action-btn" id="add-task-btn">+ Add Task</button>
+            <button type="button" class="action-btn secondary" id="start-focus-btn">Start Focus</button>
+            <button type="button" class="action-btn secondary" id="quick-search-task">Search Tasks</button>
+        </div>
+    </div>
+
+    <div class="card-row">
+        <div class="dashboard-card" id="daily-planner">
+
+    <h2>🎯 Today's Recommended Task</h2>
+
+    <h3 id="recommended-task-title">No recommendation yet</h3>
+
+    <p id="recommended-task-reason">
+        Your next priority will appear here.
+    </p>
+
+</div>
+        <div class="dashboard-card streak-card">
+            <h2>🔥 Daily Streak</h2>
+            <p class="big-number" id="current-streak">0 Days</p>
+            <p id="streak-message">Complete a task today to start your streak!</p>
+        </div>
+    </div>
+
+    <div class="card-row">
+        <div class="dashboard-card" id="workload-detector">
+
+    <h2>🧠 Smart Workload Detector</h2>
+
+    <p id="workload-message">
+        Analysing your upcoming workload...
+    </p>
+
+    <div id="workload-details"></div>
+
+</div>
+        <div class="dashboard-card" id="neglected-task-detector">
+
+    <h2>⏳ Neglected Tasks</h2>
+
+    <p id="neglected-message">
+        Checking for neglected tasks...
+    </p>
+
+    <div id="neglected-details"></div>
+
+</div>
+    </div>
+
+    <div class="dashboard-card" id="reminder-panel">
+    <h2>Task Reminders</h2>
+    <div id="reminder-list">
+        No urgent reminders.
+    </div>
+  </div>
+</section>
+
+<section id="calendar" class="page-section">
+    <h1>Calendar</h1>
+
+    <div class="dashboard-card calendar-card">
+        <div class="calendar-header">
+            <button type="button" id="prev-month">❮</button>
+            <h2 id="calendar-month">Month Year</h2>
+            <button type="button" id="next-month">❯</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid">
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Selected Date Tasks</h3>
+        <div id="calendar-tasks">
+            Select a date to view tasks.
+        </div>
+    </div>
+</section>
+
+<section id="tasks" class="page-section">
+
+    <div class="welcome-section">
+        <div>
+            <h1>Task Manager</h1>
+            <p>Organise your work. Get things done.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Create New Task</h2>
+
+        <form id="task-form">
+
+            <input
+                type="text"
+                id="task-title"
+                placeholder="Enter task name..."
+                maxlength="100"
+                required
+            >
+          <label for="task-description">Description</label>
+<textarea
+    id="task-description"
+    placeholder="Add task details (optional)"
+    rows="3">
+</textarea>
+
+           <input
+               type="date"
+               id="task-deadline"
+               aria-label="Task deadline"
+           >
+
+            <select id="task-priority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+
+          <select id="task-category">
+    <option value="personal">Personal</option>
+    <option value="study">Study</option>
+    <option value="work">Work</option>
+    <option value="health">Health</option>
+    <option value="other">Other</option>
+          </select>
+
+          <label for="task-recurrence">Repeat</label>
+<select id="task-recurrence">
+    <option value="none">Does not repeat</option>
+    <option value="daily">Daily</option>
+    <option value="weekly">Weekly</option>
+    <option value="monthly">Monthly</option>
+</select>
+
+            <button type="submit" class="action-btn">
+                Add Task
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Your Tasks</h2>
+
+        <div class="task-filters">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+
+<button type="button" class="filter-btn" data-filter="pending">Pending</button>
+
+<button type="button" class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+      <div class="task-search">
+    <input
+        type="search"
+        id="task-search"
+        placeholder="Search your tasks..."
+    >
+      </div>
+     
+      <div class="task-sorting">
+    <select id="task-sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="priority">Highest priority</option>
+        <option value="deadline">Nearest deadline</option>
+        <option value="alphabetical">Alphabetical</option>
+    </select>
+      </div>
+
+        <div id="task-list">
+            <p class="empty-message">No tasks yet.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="focus" class="page-section">
+
+    <h1>Focus Mode</h1>
+    <p>Eliminate distractions. Focus on execution.</p>
+
+    <div class="dashboard-card focus-card">
+
+        <div class="focus-mode">
+            <button class="focus-option active" data-minutes="25">
+                Focus
+            </button>
+
+            <button class="focus-option" data-minutes="5">
+                Short Break
+            </button>
+
+            <button class="focus-option" data-minutes="15">
+                Long Break
+            </button>
+
+            <button type="button" class="focus-option" id="custom-timer-btn" aria-haspopup="dialog">
+                Custom
+            </button>
+        </div>
+
+        <div class="timer-display" id="timer-display">
+            25:00
+        </div>
+
+        <p id="timer-status">Ready to focus?</p>
+
+        <div class="timer-controls">
+            <button id="timer-start" class="action-btn">
+                Start
+            </button>
+
+            <button id="timer-pause" class="action-btn">
+                Pause
+            </button>
+
+            <button id="timer-reset" class="action-btn">
+                Reset
+            </button>
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Focus Statistics</h2>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Completed Sessions</p>
+                <h2 id="focus-sessions">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Focus Minutes</p>
+                <h2 id="focus-minutes">0</h2>
+            </div>
+        </div>
+    </div>
+
+  </section>
+
+<section id="analytics" class="page-section">
+
+    <h1>Advanced Analytics</h1>
+    <p>Understand your productivity patterns.</p>
+
+    <div class="dashboard-card">
+        <h2>Weekly Task Activity</h2>
+        <div class="chart-container">
+            <canvas id="weekly-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Priority Distribution</h2>
+        <div class="chart-container">
+            <canvas id="priority-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Focus Overview</h2>
+        <p>Completed Sessions:
+            <strong id="analytics-sessions">0</strong>
+        </p>
+        <p>Total Focus Minutes:
+            <strong id="analytics-minutes">0</strong>
+        </p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Goals Overview</h2>
+        <p>Total Goals:
+            <strong id="analytics-goals-total">0</strong>
+        </p>
+        <p>Completed Goals:
+            <strong id="analytics-goals-completed">0</strong>
+        </p>
+        <p>Average Goal Progress:
+            <strong id="analytics-goals-progress">0%</strong>
+        </p>
+    </div>
+
+<div class="dashboard-card" id="productivity-score">
+
+    <h2>🏆 Productivity Performance Score</h2>
+
+    <div class="productivity-score-display">
+
+        <h1 id="productivity-score-value">0/100</h1>
+
+        <p id="productivity-score-grade">
+            Waiting for task data...
+        </p>
+
+    </div>
+
+    <div class="score-breakdown">
+
+        <p>
+            Completion Performance:
+            <strong id="score-completion">0%</strong>
+        </p>
+
+        <p>
+            Deadline Performance:
+            <strong id="score-deadline">0%</strong>
+        </p>
+
+        <p>
+            Weekly Consistency:
+            <strong id="score-consistency">0%</strong>
+        </p>
+
+    </div>
+
+    <p id="productivity-score-advice">
+        Your performance analysis will appear here.
+    </p>
+
+</div>
+<div class="dashboard-card" id="productivity-pattern">
+
+    <h2>📈 Productivity Pattern Analyzer</h2>
+
+    <p id="pattern-summary">
+        Analysing your productivity history...
+    </p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Most Productive Day</p>
+            <h3 id="pattern-best-day">--</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Completions</p>
+            <h3 id="pattern-total">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Consistency</p>
+            <h3 id="pattern-consistency">--</h3>
+        </div>
+
+    </div>
+
+    <div id="pattern-weekdays"></div>
+
+</div>
+<div class="dashboard-card" id="productivity-forecast">
+
+    <h2>🔮 Productivity Forecast</h2>
+
+    <p id="forecast-summary">
+        Analysing your upcoming workload...
+    </p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Due Next 7 Days</p>
+            <h3 id="forecast-upcoming">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Daily Completion Pace</p>
+            <h3 id="forecast-pace">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Estimated Days</p>
+            <h3 id="forecast-days">--</h3>
+        </div>
+
+    </div>
+
+    <p id="forecast-advice"></p>
+
+</div>
+<div class="dashboard-card" id="smart-recommendations">
+
+    <h2>💡 Smart Productivity Advisor</h2>
+
+    <p id="advisor-status">
+        Analysing your productivity...
+    </p>
+
+    <div id="advisor-recommendations"></div>
+
+  </div>
+<div class="dashboard-card" id="phase14-reports">
+
+    <h2>📊 Weekly & Monthly Reports</h2>
+
+    <h3>Weekly Report</h3>
+    <p id="p14-weekly-report">Generating report...</p>
+
+    <h3>Monthly Report</h3>
+    <p id="p14-monthly-report">Generating report...</p>
+
+</div>
+<div class="dashboard-card" id="phase14-trends">
+
+    <h2>📈 Productivity Trend Comparison</h2>
+
+    <p id="p14-trend-report">
+        Comparing productivity...
+    </p>
+
+</div>
+
+</section>
+
+            <section id="goals" class="page-section">
+
+    <h1>Goals</h1>
+    <p>Set targets. Track progress. Achieve more.</p>
+
+    <div class="dashboard-card">
+
+        <h2>Create a Goal</h2>
+
+        <form id="goal-form">
+
+            <input
+                type="text"
+                id="goal-title"
+                placeholder="Enter your goal..."
+                required
+            >
+
+            <label for="goal-deadline">Target Date</label>
+
+            <input
+                type="date"
+                id="goal-deadline"
+            >
+
+            <button type="submit" class="action-btn">
+                Create Goal
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Your Goals</h2>
+
+        <div id="goals-list"></div>
+
+    </div>
+
+            </section>
+
+<section id="settings" class="page-section">
+
+    <h1>Settings</h1>
+    <p>Customize your NEXORA experience.</p>
+
+    <div class="dashboard-card">
+
+        <h2>Appearance</h2>
+
+        <button type="button" id="theme-toggle">
+            Switch Theme
+        </button>
+
+        <h3>Accent Color</h3>
+
+        <div class="accent-options">
+
+            <button type="button" data-color="#7667ff" aria-label="Accent #7667ff" style="background:#7667ff"></button>
+
+            <button type="button" data-color="#22c58b" aria-label="Accent #22c58b" style="background:#22c58b"></button>
+
+            <button type="button" data-color="#ff647c" aria-label="Accent #ff647c" style="background:#ff647c"></button>
+
+            <button type="button" data-color="#f5a623" aria-label="Accent #f5a623" style="background:#f5a623"></button>
+
+            <button type="button" data-color="#2196f3" aria-label="Accent #2196f3" style="background:#2196f3"></button>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Dashboard Greeting</h2>
+
+        <input
+            type="text"
+            id="greeting-input"
+            maxlength="45"
+            placeholder="Enter greeting..."
+        >
+
+        <button type="button" id="save-greeting">
+            Save Greeting
+        </button>
+
+    </div>
+
+    <div class="dashboard-card" id="sidebar-collapse-card">
+
+        <h2>Layout</h2>
+
+        <button type="button" id="sidebar-collapse">
+            Toggle Sidebar
+        </button>
+
+    </div>
+
+  <div class="dashboard-card">
+    <h2>Data Backup</h2>
+    <p>Export or restore your tasks, goals, focus stats and settings.</p>
+
+    <button type="button" id="export-tasks">Export Backup</button>
+
+    <input
+        type="file"
+        id="import-tasks-file"
+        accept=".json,application/json"
+    >
+
+    <button type="button" id="import-tasks">Import Backup</button>
+    <textarea
+    id="backup-output"
+    placeholder="Your backup will appear here..."
+    rows="8"
+    readonly
+    style="width:100%; margin-top:15px;"
+></textarea>
+  </div>
+
+<div class="dashboard-card" id="dashboard-customisation">
+
+    <h2>⚙️ Show or Hide Sections</h2>
+
+    <p>Choose which report cards to display.</p>
+
+    <div class="dashboard-options">
+
+        <label>
+            <input type="checkbox" data-dashboard="productivity-pattern" checked>
+            Productivity Pattern
+        </label>
+
+        <label>
+            <input type="checkbox" data-dashboard="productivity-forecast" checked>
+            Productivity Forecast
+        </label>
+
+        <label>
+            <input type="checkbox" data-dashboard="productivity-score" checked>
+            Productivity Score
+        </label>
+
+        <label>
+            <input type="checkbox" data-dashboard="smart-recommendations" checked>
+            Smart Productivity Advisor
+        </label>
+
+        <label>
+            <input type="checkbox" data-dashboard="phase14-reports" checked>
+            Weekly & Monthly Reports
+        </label>
+
+        <label>
+            <input type="checkbox" data-dashboard="phase14-trends" checked>
+            Trend Comparison
+        </label>
+
+    </div>
+
+</div>
+</section>
+
+        </main>
+
+    </div>
+  <div id="custom-timer-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="custom-timer-title">
+    <div class="modal-content">
+        <h2 id="custom-timer-title">Custom Focus Time</h2>
+        <label for="custom-hours">Hours</label>
+        <select id="custom-hours"></select>
+        <label for="custom-minutes">Minutes</label>
+        <select id="custom-minutes"></select>
+        <div class="modal-actions">
+            <button type="button" id="save-custom-timer">Set Timer</button>
+            <button type="button" id="cancel-custom-timer">Cancel</button>
+        </div>
+    </div>
+</div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Edit Task Modal -->
+<div id="edit-task-modal" class="modal">
+    <div class="modal-content">
+        <h2>Edit Task</h2>
+
+        <label>Task Title</label>
+        <input type="text" id="edit-task-title">
+
+        <label>Priority</label>
+        <select id="edit-task-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+
+        <label>Category</label>
+        <select id="edit-task-category">
+            <option value="personal">Personal</option>
+            <option value="study">Study</option>
+            <option value="work">Work</option>
+            <option value="health">Health</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label>Deadline</label>
+        <input type="date" id="edit-task-deadline">
+
+        <div class="modal-actions">
+            <button type="button" id="save-edit-task">Save Changes</button>
+            <button type="button" id="cancel-edit-task">Cancel</button>
+        </div>
+    </div>
+</div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/goals.js"></script>
+    <script src="js/phase14.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/backup.js"></script>
+    <script src="js/shortcuts.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
