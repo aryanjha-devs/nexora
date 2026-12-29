@@ -1,5 +1,7 @@
 # NEXORA — Productivity Hub
 
+[Open NEXORA](https://aryanjha-devs.github.io/nexora/)
+
 **Plan · Focus · Achieve**
 
 NEXORA is a productivity web app that brings tasks, a calendar, a focus timer, goals and analytics into one place. It is built with plain HTML, CSS and JavaScript, needs no account or build step, and keeps your data in your own browser.
